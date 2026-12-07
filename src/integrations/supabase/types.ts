@@ -26,6 +26,7 @@ export type Database = {
           total_portfolio: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           active_loans?: number | null
           created_at?: string | null
@@ -73,6 +74,7 @@ export type Database = {
           related_transaction_id: string | null
           transaction_type: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           client_account_id: string
@@ -141,6 +143,7 @@ export type Database = {
           organization_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           balance?: number
           client_id: string
@@ -186,6 +189,7 @@ export type Database = {
           updated_at: string
           uploaded_by: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           created_at?: string
@@ -229,6 +233,7 @@ export type Database = {
           relationship: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           client_id: string
           created_at?: string
@@ -289,6 +294,7 @@ export type Database = {
           status: string | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           branch_id?: string | null
@@ -376,6 +382,7 @@ export type Database = {
           updated_at: string
           uploaded_by: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           document_type: string
@@ -421,6 +428,7 @@ export type Database = {
           par_90_plus_percentage: number
           total_portfolio: number
         }
+        ComputedFields: never
         Insert: {
           amount_at_risk: number
           current_percentage: number
@@ -473,6 +481,7 @@ export type Database = {
           term_unit: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_max: number
           amount_min: number
@@ -531,6 +540,7 @@ export type Database = {
           total_due: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount_paid?: number | null
           created_at?: string
@@ -593,6 +603,7 @@ export type Database = {
           transaction_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount: number
           created_at?: string
@@ -661,6 +672,7 @@ export type Database = {
           type: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           abandon_reason?: string | null
           amount: number
@@ -737,6 +749,7 @@ export type Database = {
           updated_at: string
           validation_results: Json | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -819,6 +832,7 @@ export type Database = {
           transaction_type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bill_ref_number?: string | null
           business_short_code: string
@@ -907,6 +921,7 @@ export type Database = {
           name: string
           subdomain: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -932,6 +947,7 @@ export type Database = {
           updated_at: string | null
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           branch_id?: string | null
           created_at?: string | null
@@ -980,6 +996,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           approved_at?: string | null
           approved_by?: string | null
@@ -1011,6 +1028,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1067,8 +1085,14 @@ export type Database = {
         Args: { reason?: string; target_user_id: string }
         Returns: undefined
       }
-      generate_client_number: { Args: never; Returns: string }
-      generate_loan_number: { Args: never; Returns: string }
+      generate_client_number: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      generate_loan_number: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       generate_loan_schedule: {
         Args: {
           p_amount: number
